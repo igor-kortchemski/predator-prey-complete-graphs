@@ -264,6 +264,10 @@ Page numbers are those of arXiv v3.
 12. **Proof of Lemma 4.5** (p. 24): the first death rate is $\lambda N$, not $N$, the factor
     $1/\lambda$ before the logarithm is missing, and $\rho(1)$ is replaced by the Poisson gap
     $\tau_1$. The lemma holds.
+13. **Proof of Lemma 2.1** (Section 5.1, p. 26, case $\lambda=1$): the ratio of
+    $\ln(1+\tau_N/\mathcal E)$ and $\ln(1+\bar\tau_N/\bar{\mathcal E})$ tends to $1$, not to
+    $\bar{\mathcal E}/\mathcal E$; their difference tends to $\ln(\bar{\mathcal E}/\mathcal E)$,
+    which gives the reduction to $\bar{\mathcal E}>\mathcal E$ made next.
 
 ## Verification and assumptions
 
