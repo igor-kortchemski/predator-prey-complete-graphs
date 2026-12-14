@@ -19,7 +19,7 @@ noncomputable def augmentedPath (lam : ℝ) (N n : ℕ) (ω : ClockSpace) : Stat
 /-- The merge is absorbed once a susceptible or infected population vanishes. -/
 def Absorbed (x : State) : Prop := S x = 0 ∨ I x = 0
 
-/-- The state projected from the augmented path agrees with the frozen path. -/
+/-- The state projected from the augmented path agrees with the path of the jump chain. -/
 theorem augmentedPath_state (lam : ℝ) (N n : ℕ) (ω : ClockSpace) :
     (augmentedPath lam N n ω).1 = mergePath lam N n ω := rfl
 

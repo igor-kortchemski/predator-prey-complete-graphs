@@ -63,7 +63,7 @@ noncomputable def scaledGaps (c : ℝ) (w : ℕ → ℝ) (i : ℕ) : ℝ :=
 private theorem measurable_scaledGaps (c : ℝ) : Measurable (scaledGaps c) :=
   measurable_pi_iff.mpr fun i => measurable_const.mul (Y3.measurable_Lgap c (i + 1))
 
-/-- The clock coordinates of all gaps, scaled to unit rate. The frozen definition of
+/-- The clock coordinates of all gaps, scaled to unit rate. The public definition of
 `sigma` selects the appropriate interval of infection coordinates for each population size. -/
 noncomputable def toClock (lam : ℝ) : Space → ClockSpace :=
   Prod.map (scaledGaps lam) (scaledGaps 1)
@@ -160,7 +160,7 @@ private theorem div_scaledGap {c : ℝ} (hc : 0 < c) (w : ℕ → ℝ) (i : ℕ)
   have hi : c * ((i : ℝ) + 1) ≠ 0 := by positivity
   simp [scaledGaps, mul_comm _ (Y3.Lgap c (i + 1) w), hi]
 
-/-- The frozen recovery epochs evaluated at the rescaled gaps agree with (10). -/
+/-- The recovery epochs of the model evaluated at the rescaled gaps agree with (10). -/
 theorem ae_rho_toClock (lam : ℝ) :
     ∀ᵐ ω ∂commonMeasure, ∀ j, rho j (toClock lam ω) = rhoStar j ω := by
   filter_upwards [ae_snd (Y3.ae_Jyule_eq_sum 1)] with ω hω j
@@ -171,7 +171,7 @@ theorem ae_rho_toClock (lam : ℝ) :
       Finset.sum_congr rfl fun k _ => by simpa only [one_mul] using div_scaledGap one_pos ω.2 k
     _ = rhoStar j ω := by simpa [Y3.Jyule, rhoStar, G, X] using (hω j).symm
 
-/-- The frozen death epochs evaluated at the rescaled gaps agree with (10)
+/-- The death epochs of the model evaluated at the rescaled gaps agree with (10)
 simultaneously for all population sizes and all indices. -/
 theorem ae_sigma_toClock {lam : ℝ} (hlam : 0 < lam) :
     ∀ᵐ ω ∂commonMeasure, ∀ N k, sigma lam N k (toClock lam ω) = sigmaStar lam N k ω := by

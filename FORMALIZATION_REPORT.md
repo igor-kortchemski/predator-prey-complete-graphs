@@ -298,8 +298,14 @@ pinned in `lake-manifest.json`.
   - *Replay by outsiders:* the freeze records are not in the repository, so outsiders cannot
     currently replay these checks. **passed (internal)**
 - **Source-fidelity review:** the audits and the review above found every statement faithful, with
-  the corrections D1–D3 and the conventions D4–D8. No separate audit of the proofs is claimed:
-  they are checked by the Lean kernel against the frozen statements. **passed**
+  the corrections D1–D3 and the conventions D4–D8. **passed**
+- **Proof re-audit:** the proofs of Theorems 1–7, Theorem 1.1 and Propositions 1.2–1.4 were read
+  in full against the paper by agents of the family that did not write them (Kimi K3.1 Pro for
+  the GPT-6.2 Sol proofs, GPT-6.2 Sol for the Kimi proofs), looking for vacuity, junk values,
+  altered local definitions and unused hypotheses. All passed. Unused hypotheses, kept to match
+  the paper: `1 ≤ N` in Theorem 1.1 and Proposition 1.2 (ii)–(iv) (the identities also hold for
+  `N = 0`) and `StrictMono t` in Proposition 1.4. This is an agent review, not a human one.
+  **passed**
 - **Comparator:** run locally with `scripts/local_compare.py`; this is **not an official Palomar
   report**.
   - Configuration `comparator.json`: the 57 statements and four facts used inside definitions

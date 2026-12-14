@@ -20,11 +20,11 @@ open scoped ENNReal
 
 namespace ChaseEscape.Est
 
-/-- The law of the pair `(ℰ, ℰ̄)` of Lemma 4.3: the same body as the frozen `ChaseEscape.pairLaw`
+/-- The law of the pair `(ℰ, ℰ̄)` of Lemma 4.3: the same body as the public `ChaseEscape.pairLaw`
 (restated here because the statement file imports the proof modules). -/
 @[expose] noncomputable def pairLaw : Measure (ℝ × ℝ) := (expMeasure 1).prod (expMeasure 1)
 
-/-- The event of Lemma 4.3: the same body as the frozen `ChaseEscape.eventUV`. -/
+/-- The event of Lemma 4.3: the same body as the public `ChaseEscape.eventUV`. -/
 @[expose] def eventUV (lam a b : ℝ) : Set (ℝ × ℝ) :=
   {z | (1 + a / z.2) ^ (1 / lam) < 1 + b / z.1}
 

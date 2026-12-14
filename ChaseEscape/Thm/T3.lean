@@ -49,7 +49,7 @@ theorem hasLaw_initial : HasLaw (fun ω => (Cp.X ω, Cp.B ω))
   change Cp.commonMeasure.map (Prod.swap ∘ fun ω => (Cp.B ω, Cp.X ω)) = _
   rw [← Measure.map_map measurable_swap hm, Cp.map_initial, Measure.prod_swap]
 
-/-- The limit of the supercritical recovery count has the frozen exponential-mixture law. -/
+/-- The limit of the supercritical recovery count has the exponential-mixture law of the statement. -/
 theorem hasLaw_ratio (lam : ℝ) :
     HasLaw (fun ω => Cp.X ω / Cp.B ω ^ (1 / lam))
       (expOfPowExpLaw lam : Measure ℝ) Cp.commonMeasure := by

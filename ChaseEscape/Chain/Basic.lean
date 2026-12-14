@@ -5,7 +5,7 @@ public import ChaseEscape.Defs
 /-!
 # Bookkeeping for the embedded jump chain
 
-This file proves the elementary invariants of the frozen jump chain, its absorption after at most
+This file proves the elementary invariants of the jump chain, its absorption after at most
 `2 * N - 1` jumps, and the bounds on its terminal states.
 -/
 

@@ -20,7 +20,7 @@ open scoped ENNReal NNReal BigOperators
 
 namespace ChaseEscape.Est
 
-/-- The law `Gamma(N, 1)` of `τ_N`: the same body as the frozen `ChaseEscape.tauLaw` (restated here because
+/-- The law `Gamma(N, 1)` of `τ_N`: the same body as the public `ChaseEscape.tauLaw` (restated here because
 the statement file imports the proof modules). -/
 @[expose] noncomputable def tauLaw (N : ℕ) : Measure ℝ := gammaMeasure N 1
 

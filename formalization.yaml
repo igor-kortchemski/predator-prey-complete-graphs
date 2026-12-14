@@ -321,8 +321,9 @@ automation:
     5.5 wrote the proof plan; Kimi K3.1 Pro (through Open Math OS) and GPT-6.2
     Sol wrote the proofs; Claude Sonnet agents and GPT-6.2 Sol audited the
     statements, GPT-6.3 Astra reviewed them, and Claude Sonnet agents read
-    them back blind. Agent audits are not human peer review, and no human
-    line-by-line review of the proofs is claimed.
+    them back blind; Kimi K3.1 Pro and GPT-6.2 Sol re-audited each other's
+    proofs of the main results. Agent audits are not human peer review, and
+    no human line-by-line review of the proofs is claimed.
 fidelity:
   divergences: >-
     Three statements are false as printed and are stated in corrected form:
@@ -351,13 +352,15 @@ review:
     - GPT-6.2 Sol statement audits
     - GPT-6.3 Astra analysis of the paper and statement reviews
     - Claude Opus audit of the analysis of the paper
+    - Kimi K3.1 Pro and GPT-6.2 Sol proof re-audits of the main results
   notes: >-
     The 57 statements had statement audits from two model families, a review
     by GPT-6.3 Astra and blind read-backs, and the author approved them before
     the proofs started; the definition IsOe was later corrected to a real
     exponent, reviewed and approved by the author. The statements were then
-    frozen and checked at each merge. No separate audit of the proofs is
-    claimed. A local run of the Comparator tools (statement comparison, axiom
+    frozen and checked at each merge. The proofs of Theorems 1-7, Theorem 1.1
+    and Propositions 1.2-1.4 were re-audited in full by agents of the model
+    family that did not write them; all passed. A local run of the Comparator tools (statement comparison, axiom
     check, leanchecker and NanoDa replay) passed on this repository's first
     commit. The official Palomar preflight has not been run.
 alignment:

@@ -116,7 +116,8 @@ wrote the Challenge. Kimi K3.1 Pro (through Open Math OS) and GPT-6.2 Sol wrote 
 GPT-6.3 Astra analysed the paper and reviewed the statements, a Claude Opus agent audited that
 analysis, and Claude Sonnet agents and GPT-6.2 Sol audited the statements, with blind read-backs by
 Claude Sonnet agents. The statements were then frozen and checked at each merge. The Lean kernel
-checks the proofs; no human line-by-line review of the proofs is claimed.
+checks the proofs; the proofs of the main results were also read in full by agents of the other
+model family. No human line-by-line review of the proofs is claimed.
 
 ## License and citation
 

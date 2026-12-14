@@ -84,7 +84,7 @@ theorem lemma3_1b (lam : ℝ) (h0 : 0 < lam) (b : ℝ) (d : ℕ)
   rw [sub_eq_add_neg, rpow_add hn', rpow_neg hn'.le, rpow_natCast]
   ring
 
-/-- The early crossing estimate of Lemma 3.1, in its frozen real interval formulation. -/
+/-- The early crossing estimate of Lemma 3.1, in the real interval formulation of its statement. -/
 theorem lemma3_1_proof (lam : ℝ) (h0 : 0 < lam) :
     ∃ C > 0, ∀ N : ℕ, 1 ≤ N →
       clockMeasure.real {ω | ∃ t ∈ Set.Icc (rho 2 ω)
