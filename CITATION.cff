@@ -1,0 +1,40 @@
+cff-version: 1.2.0
+message: >-
+  To cite the formalization, cite this repository and identify the commit used;
+  to cite the mathematics, cite the paper listed under references.
+title: "A predator-prey SIR type dynamics on large complete graphs with three phase transitions: Lean formalization"
+type: software
+authors:
+  - family-names: Kortchemski
+    given-names: Igor
+repository-code: https://github.com/igor-kortchemski/predator-prey-complete-graphs
+license: Apache-2.0
+keywords:
+  - Lean 4
+  - Mathlib
+  - formalization
+  - chase-escape process
+  - SIR dynamics
+  - Yule processes
+abstract: >-
+  Lean 4 formalization of "A predator-prey SIR type dynamics on large complete
+  graphs with three phase transitions" by Igor Kortchemski (arXiv:1312.5678v3).
+  Every numbered result of the paper is proved: Theorems 1-7, Theorem 1.1,
+  Propositions 1.2-1.4, Lemmas 2.1, 3.1, 4.2, 4.3 and 4.5 and Corollary 4.4
+  (57 Lean statements). Theorems 4 (ii), 6 (iii) and 7 (iii) are proved in
+  corrected form. The proofs use only the axioms propext, Classical.choice and
+  Quot.sound. Produced with AI assistance; the Lean kernel checks the proofs.
+references:
+  - type: article
+    title: "A predator-prey SIR type dynamics on large complete graphs with three phase transitions"
+    authors:
+      - family-names: Kortchemski
+        given-names: Igor
+    journal: Stochastic Processes and their Applications
+    volume: 125
+    issue: 3
+    year: 2015
+    start: 886
+    end: 917
+    doi: 10.1016/j.spa.2014.10.005
+    url: https://doi.org/10.1016/j.spa.2014.10.005

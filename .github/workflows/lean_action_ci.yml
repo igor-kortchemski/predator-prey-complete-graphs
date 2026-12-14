@@ -1,0 +1,52 @@
+name: Lean build and axiom check
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 360
+    steps:
+      - uses: actions/checkout@f548e57e544e1ff5a4c46bf1e1b8685f8e4a348a
+      - uses: leanprover/lean-action@bd5cb0b830eda614ce3fc186d8429b9409b16c47
+        with:
+          build: 'true'
+          use-mathlib-cache: 'true'
+          test: 'false'
+          lint: 'false'
+      # The axiom check below fails on any sorry.
+      - name: Build the library and the Solution
+        run: lake build --wfail ChaseEscape Solution
+      - name: Elaborate the Challenge (its sorries are deliberate holes)
+        run: lake build Challenge
+      - name: Check the axioms of the 57 formalized statements
+        run: |
+          set -euo pipefail
+          {
+            echo 'import ChaseEscape'
+            grep -ohE '^theorem [a-z0-9_]+' ChaseEscape/Statements.lean ChaseEscape/StatementsAux.lean |
+              sed 's/^theorem /#print axioms ChaseEscape./'
+          } > "$RUNNER_TEMP/Axioms.lean"
+          lake env lean "$RUNNER_TEMP/Axioms.lean" 2>&1 | tee "$RUNNER_TEMP/axioms.log"
+          python3 -I - "$RUNNER_TEMP/axioms.log" 57 <<'PY'
+          import re
+          import sys
+
+          text = open(sys.argv[1], encoding="utf-8").read()
+          expected = int(sys.argv[2])
+          allowed = {"propext", "Classical.choice", "Quot.sound"}
+          found = re.findall(r"'([^']+)' depends on axioms: \[([^\]]*)\]", text)
+          found += [(n, "") for n in re.findall(r"'([^']+)' does not depend on any axioms", text)]
+          bad = [n for n, axs in found if not {a.strip() for a in axs.split(",") if a.strip()} <= allowed]
+          if bad or len(found) != expected:
+              sys.exit(f"axiom check failed: {len(found)} of {expected} declarations reported; outside {sorted(allowed)}: {bad}")
+          print(f"{expected} declarations use only {sorted(allowed)}")
+          PY
+
+# This workflow builds and checks axioms; it is not a Comparator run or a Palomar preflight.
