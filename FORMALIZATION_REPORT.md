@@ -21,8 +21,8 @@ does not log every Lean edit.
   as `IsOe`. Out of scope: the remarks and the unnumbered displays, and a coupled companion of the
   $L^p$ statements (see "Definitions and modelling choices").
 - **Lean repository:** `igor-kortchemski/predator-prey-complete-graphs` on GitHub, namespace and
-  module `ChaseEscape`. It is not published yet. The checks below were run on the repository's
-  first commit.
+  module `ChaseEscape`. The checks below were run on commit `a7d9401` (December 2026); the later
+  commits change documentation only.
 - **Lean/Mathlib versions:** Lean `v4.35.0`; Mathlib `v4.35.0`
   (`56a005855ea17e0b0958f73ec801ae140b0a1679`). No other dependency.
 
@@ -271,7 +271,7 @@ Page numbers are those of arXiv v3.
 
 ## Verification and assumptions
 
-All items concern the repository's first commit, with Lean `v4.35.0` and Mathlib `56a0058…`,
+All items concern commit `a7d9401` (December 2026; later commits change documentation only), with Lean `v4.35.0` and Mathlib `56a0058…`,
 pinned in `lake-manifest.json`.
 
 - **Build:** `lake build --wfail ChaseEscape Solution` succeeds with no warning; `lake build
@@ -319,7 +319,7 @@ pinned in `lake-manifest.json`.
   - Outcome: statements and reachable constants match; only permitted axioms occur.
   - **passed (local)**
 - **Kernel replay:** `leanchecker` and NanoDa ran on the Solution export with no error output.
-  **passed**. Full Palomar verification: **not run**.
+  **passed**. The submitter's full Palomar preflight: **not run**.
 
 Building and kernel checking show that the Lean statements are proved from the listed axioms.
 They do not show that the statements say what the paper says, and a Challenge and a Solution can
@@ -363,4 +363,4 @@ No coverage obligation remains: all 57 statements are proved. What remains open:
    under "Corrections to the paper".
 2. **The $L^p$ reading.** The equivalence of `ConvInLp` with $L^p$ convergence on a common space is
    standard but not proved here.
-3. **Official Palomar verification:** not run.
+3. **Palomar:** the submitter's full preflight has not been run, and nothing has been submitted.

@@ -3,8 +3,10 @@
 [![CI](https://github.com/igor-kortchemski/predator-prey-complete-graphs/actions/workflows/lean_action_ci.yml/badge.svg?branch=main)](https://github.com/igor-kortchemski/predator-prey-complete-graphs/actions/workflows/lean_action_ci.yml?query=branch%3Amain)
 
 A local run of the Comparator tools (statement comparison, axiom check, `leanchecker` and NanoDa
-replay, with `scripts/local_compare.py`) passed on this repository's first commit. The official
-Palomar preflight has not been run. The CI badge above shows the build of the current `main`.
+replay, with `scripts/local_compare.py`) passed on commit `a7d9401` (December 2026); the later
+commits change documentation only. The submitter's full Palomar preflight, distinct from Palomar's
+own verification of a submitted commit, has not been run. The CI badge above shows the build of the
+current `main`.
 
 Lean 4 formalization of *A predator-prey SIR type dynamics on large complete graphs with three
 phase transitions* by Igor Kortchemski ([arXiv:1312.5678v3](https://arxiv.org/abs/1312.5678v3)),

@@ -360,9 +360,11 @@ review:
     exponent, reviewed and approved by the author. The statements were then
     frozen and checked at each merge. The proofs of Theorems 1-7, Theorem 1.1
     and Propositions 1.2-1.4 were re-audited in full by agents of the model
-    family that did not write them; all passed. A local run of the Comparator tools (statement comparison, axiom
-    check, leanchecker and NanoDa replay) passed on this repository's first
-    commit. The official Palomar preflight has not been run.
+    family that did not write them; all passed. A local run of the
+    Comparator tools (statement comparison, axiom check, leanchecker and
+    NanoDa replay) passed on commit a7d9401 (December 2026); later commits
+    change documentation only. GitHub CI (build and axiom check) passed on
+    commit 30b1f5b. The submitter's full Palomar preflight has not been run.
 alignment:
   namespace: ChaseEscape
   statements:
