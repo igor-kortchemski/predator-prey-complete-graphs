@@ -4,8 +4,9 @@
 
 A local run of the Comparator tools (statement comparison, axiom check, `leanchecker` and NanoDa
 replay, with `scripts/local_compare.py`) passed on commit `a7d9401` (December 2026); the later
-commits change documentation only. The submitter's full Palomar preflight, distinct from Palomar's
-own verification of a submitted commit, has not been run. The CI badge above shows the build of the
+commits change documentation only. The submitter's full Palomar preflight (mode `full`, pipeline `e54accd`), distinct
+from Palomar's own verification of a submitted commit, passed on commit `b081a3e` in December 2026
+([run](https://github.com/igor-kortchemski/predator-prey-complete-graphs/actions/runs/49669463115)); the later commits change documentation only. The CI badge above shows the build of the
 current `main`.
 
 Lean 4 formalization of *A predator-prey SIR type dynamics on large complete graphs with three

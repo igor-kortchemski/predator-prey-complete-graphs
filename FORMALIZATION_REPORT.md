@@ -319,7 +319,12 @@ pinned in `lake-manifest.json`.
   - Outcome: statements and reachable constants match; only permitted axioms occur.
   - **passed (local)**
 - **Kernel replay:** `leanchecker` and NanoDa ran on the Solution export with no error output.
-  **passed**. The submitter's full Palomar preflight: **not run**.
+  **passed**.
+- **Palomar preflight (the submitter's):** the official full mechanical preflight (pipeline
+  `e54accd`, profile `palomar-standard-v1`) passed on commit `b081a3e` in December 2026: build,
+  statement comparison, permitted axioms, and acceptance by the Lean kernel, con-ron and NanoDa
+  ([run](https://github.com/igor-kortchemski/predator-prey-complete-graphs/actions/runs/49669463115)). Its one warning: the Challenge (745 lines, 40 KiB) exceeds the preferred
+  review size. This is distinct from Palomar's own verification of a submitted commit. **passed**
 
 Building and kernel checking show that the Lean statements are proved from the listed axioms.
 They do not show that the statements say what the paper says, and a Challenge and a Solution can
@@ -363,4 +368,4 @@ No coverage obligation remains: all 57 statements are proved. What remains open:
    under "Corrections to the paper".
 2. **The $L^p$ reading.** The equivalence of `ConvInLp` with $L^p$ convergence on a common space is
    standard but not proved here.
-3. **Palomar:** the submitter's full preflight has not been run, and nothing has been submitted.
+3. **Palomar:** the submitter's full preflight passed on `b081a3e`; nothing has been submitted yet.
